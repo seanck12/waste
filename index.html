@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Solid Waste Disposed by Population</title>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 100vh;
+      min-height: 500px;
+      padding: 16px;
+    }
+
+    #scatter-plot {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="chart-container">
+    <div
+      id="scatter-plot"
+      role="img"
+      aria-label="Scatter plot comparing wasteshed population with solid waste disposed in 1998"
+    ></div>
+  </main>
+
+  <script>
+    const chartTitle = "Solid Waste Disposed in 1998 by Wasteshed";
+    const xAxisTitle = "Population (people)";
+    const yAxisTitle = "Disposed Waste (tons)";
+
+    const xValues = [
+      16700,
+      71860,
+      34700,
+      42300,
+      61400,
+      16650,
+      22000,
+      104900,
+      100300,
+      2100,
+      8000,
+      7600,
+      19500,
+      172800,
+      8709,
+      73000,
+      62000,
+      7400,
+      313000,
+      43200,
+      107090,
+      29200,
+      271750,
+      1363100,
+      6500,
+      9400,
+      58940,
+      1900,
+      24000,
+      60600,
+      24400,
+      7200,
+      22600,
+      1600,
+      82460
+    ];
+
+    const yValues = [
+      12376,
+      45551,
+      30716,
+      23004,
+      37434,
+      14232,
+      12264,
+      101313,
+      86369,
+      1320,
+      3174,
+      1794,
+      14931,
+      136337,
+      8709,
+      40518,
+      62603,
+      6361,
+      261958,
+      41127,
+      75807,
+      20052,
+      237166,
+      1196486,
+      5586,
+      5893,
+      36790,
+      1092,
+      15063,
+      52484,
+      15610,
+      4526,
+      17997,
+      359,
+      68901
+    ];
+
+    const scatterTrace = {
+      x: xValues,
+      y: yValues,
+
+      type: "scatter",
+      mode: "markers",
+
+      name: "Wastesheds",
+
+      marker: {
+        size: 8,
+        color: "#4f46e5",
+        opacity: 0.82,
+        line: {
+          color: "#312e81",
+          width: 1
+        }
+      },
+
+      hovertemplate:
+        "<b>Population:</b> %{x:,} people<br>" +
+        "<b>Disposed Waste:</b> %{y:,} tons" +
+        "<extra></extra>"
+    };
+
+    const layout = {
+      title: {
+        text: chartTitle,
+        x: 0.5,
+        xanchor: "center",
+        font: {
+          family: "Arial, Helvetica, sans-serif",
+          size: 24,
+          color: "#111827"
+        }
+      },
+
+      paper_bgcolor: "#ffffff",
+      plot_bgcolor: "#ffffff",
+
+      margin: {
+        l: 105,
+        r: 35,
+        t: 85,
+        b: 90
+      },
+
+      hovermode: "closest",
+      showlegend: false,
+
+      xaxis: {
+        title: {
+          text: xAxisTitle,
+          standoff: 16,
+          font: {
+            size: 17,
+            color: "#111827"
+          }
+        },
+
+        tickfont: {
+          size: 13,
+          color: "#374151"
+        },
+
+        tickformat: ",d",
+        exponentformat: "none",
+        separatethousands: true,
+        rangemode: "tozero",
+
+        showgrid: true,
+        gridcolor: "#e5e7eb",
+        gridwidth: 1,
+
+        showline: true,
+        linecolor: "#6b7280",
+        linewidth: 1,
+
+        zeroline: false,
+        fixedrange: false
+      },
+
+      yaxis: {
+        title: {
+          text: yAxisTitle,
+          standoff: 16,
+          font: {
+            size: 17,
+            color: "#111827"
+          }
+        },
+
+        tickfont: {
+          size: 13,
+          color: "#374151"
+        },
+
+        tickformat: ",d",
+        exponentformat: "none",
+        separatethousands: true,
+        rangemode: "tozero",
+
+        showgrid: true,
+        gridcolor: "#e5e7eb",
+        gridwidth: 1,
+
+        showline: true,
+        linecolor: "#6b7280",
+        linewidth: 1,
+
+        zeroline: false,
+        fixedrange: false
+      },
+
+      font: {
+        family: "Arial, Helvetica, sans-serif",
+        color: "#111827"
+      }
+    };
+
+    const config = {
+      responsive: true,
+      displaylogo: false,
+
+      modeBarButtonsToRemove: [
+        "select2d",
+        "lasso2d",
+        "autoScale2d",
+        "toggleSpikelines"
+      ],
+
+      toImageButtonOptions: {
+        format: "png",
+        filename: "solid-waste-disposed-by-population",
+        height: 700,
+        width: 1100,
+        scale: 2
+      }
+    };
+
+    Plotly.newPlot(
+      "scatter-plot",
+      [scatterTrace],
+      layout,
+      config
+    );
+  </script>
+</body>
+</html>
